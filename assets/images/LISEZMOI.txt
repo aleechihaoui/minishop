@@ -1,0 +1,2 @@
+Photos des produits (facultatif) : product_<id>.jpg, par exemple product_1.jpg.
+Sans photo, l'application affiche une illustration (icône + dégradé).
