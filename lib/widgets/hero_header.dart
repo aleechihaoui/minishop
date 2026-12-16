@@ -47,13 +47,14 @@ class _HeroHeaderState extends State<HeroHeader>
     final assets = await AssetManifest.loadFromAssetBundle(rootBundle);
     if (!assets.listAssets().contains(_videoPath)) return;
 
-    final controller = VideoPlayerController.asset(_videoPath);
+     final controller = VideoPlayerController.asset(_videoPath);
     try {
       await controller.initialize();
       await controller.setVolume(0); // muette
       await controller.setLooping(true);
-    } catch (_) {
+    } catch (e) {
       // plateforme sans vidéo : on garde le fond animé
+      debugPrint('Erreur vidéo : $e');
       await controller.dispose();
       return;
     }
