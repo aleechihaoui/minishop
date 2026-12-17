@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-
+import 'widgets/fond_anime.dart';
 import 'screens/splash_screen.dart';
 import 'store.dart';
 import 'theme/app_theme.dart';
@@ -32,8 +32,9 @@ class _MyAppState extends State<MyApp> {
       builder: (context, child) => MaterialApp(
         title: 'MiniSouk',
         debugShowCheckedModeBanner: false,
-        theme: light,
-        darkTheme: dark,
+        theme: light.copyWith(scaffoldBackgroundColor: Colors.transparent),
+        darkTheme: dark.copyWith(scaffoldBackgroundColor: Colors.transparent),
+        builder: (context, child) => FondAnime(child: child!),
         themeMode: store.themeMode,
         home: child,
       ),

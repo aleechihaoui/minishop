@@ -37,6 +37,13 @@ class AccountScreen extends StatelessWidget {
               ),
             ),
           ),
+
+          ListenableBuilder(
+              listenable: store,
+              builder: (context, _) => LoyaltyCard(),
+            ),
+
+
           SwitchListTile(
             secondary: Icon(sombre ? Icons.dark_mode : Icons.light_mode),
             title: const Text('Nuit du souk'),
@@ -52,6 +59,44 @@ class AccountScreen extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+  
+}
+class LoyaltyCard extends StatelessWidget {
+  const LoyaltyCard({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    // on additionne le total de toutes les commandes
+    double depense = 0;
+    for (final o in store.orders) {
+      depense += o.total;
+    }
+    final points = depense.toInt();
+
+    String niveau = 'Bronze';
+    if (points >= 500) {
+      niveau = 'Or';
+    } else if (points >= 200) {
+      niveau = 'Argent';
+    }
+
+    return Card(
+      margin: const EdgeInsets.all(AppSpacing.l),
+      child: Padding(
+        padding: const EdgeInsets.all(AppSpacing.l),
+        child: Column(
+          children: [
+            Text('Carte du souk : $niveau'),
+            const SizedBox(height: AppSpacing.s),
+            Text('$points points'),
+            const SizedBox(height: AppSpacing.s),
+            // la barre est pleine à 500 points
+            LinearProgressIndicator(value: (points / 500).clamp(0.0, 1.0)),
+          ],
+        ),
       ),
     );
   }
